@@ -1,0 +1,34 @@
+# This workflow is managed by gh actions-lock.
+# SPDX-License-Identifier: MPL-2.0
+# OpenSSF Best Practices compliance gate — blocks PRs and pushes that lack
+# required files or still contain unfilled placeholder tokens.
+name: OpenSSF Compliance
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  openssf-compliance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # All checks live in scripts/check-openssf-compliance.sh so that
+      # tests/workflows/openssf_compliance_test.sh can plant positives and
+      # negatives. It requires SECURITY, LICENSE, CONTRIBUTING, README,
+      # CHANGELOG (.md or .adoc) and the repo deed <repo>_chora.deed with
+      # (identity) and (status); .a2ml is retired and never required. It also
+      # runs scripts/check-no-placeholders.sh over the whole tree.
+      - name: OpenSSF Best Practices file gate
+        run: bash scripts/check-openssf-compliance.sh .
