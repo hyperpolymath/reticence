@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-// Copyright (c) {{CURRENT_YEAR}} {{AUTHOR}} ({{OWNER}}) <{{AUTHOR_EMAIL}}>
+// Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 = Actions lock: one writer, one required check
 :toc: preamble
 :sectnums:
@@ -76,7 +76,7 @@ difference is the cross-check's work.
 
 . *Pilot, 2 to 3 repos* with no dependents: relock with the tool, add the
   check, run the negative test. Needs an environment where GraphQL works.
-. *Canon sources*: standards, rsr-template-repo, proven-cicd-and-workflows,
+. *Canon sources*: standards, reticence, proven-cicd-and-workflows,
   because every other repo copies from them.
 . *Repos with silent CI death first*: those where the census shows zero jobs
   (`startup_failure`).

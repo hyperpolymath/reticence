@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-// SPDX-FileCopyrightText: {{CURRENT_YEAR}} {{AUTHOR}} ({{OWNER}}) <{{AUTHOR_EMAIL}}>
-= Contributing — {{PROJECT_NAME}}
-:revdate: {{CURRENT_YEAR}}-MM-DD
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+= Contributing — reticence
+:revdate: 2026-MM-DD
 
 == Audience
 
-Developers working *on* `{{PROJECT_NAME}}`. For consumers (people calling
+Developers working *on* `reticence`. For consumers (people calling
 or depending on it) see link:./usage.adoc[usage.adoc].
 
 == Local-dev setup
@@ -23,8 +23,8 @@ One-shot setup:
 
 [source,bash]
 ----
-git clone https://{{FORGE}}/{{OWNER}}/{{REPO}}.git
-cd {{REPO}}
+git clone https://github.com/hyperpolymath/reticence.git
+cd reticence
 just setup       # installs deps, sets up hooks
 just test        # runs the full test suite
 ----
@@ -86,6 +86,6 @@ When you make a non-obvious design decision, write it down:
 
 == Reporting issues
 
-* Bugs in `{{PROJECT_NAME}}`: file at `{{OWNER}}/{{PROJECT_NAME}}/issues`.
+* Bugs in `reticence`: file at `hyperpolymath/reticence/issues`.
 * Estate-wide concerns (policy, conventions, CI): file at
   `metadatastician/standards/issues`.

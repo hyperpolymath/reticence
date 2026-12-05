@@ -89,7 +89,7 @@ for f in "${files[@]}"; do
         fi
         checked=$((checked + 1))
         if [ ! -f "$root/$path" ]; then
-          echo "::error file=$rel,line=$n::$rel invokes $path but $path does not exist. A workflow copied from rsr-template-repo needs its companion script copied with it (and its test under tests/)." >&2
+          echo "::error file=$rel,line=$n::$rel invokes $path but $path does not exist. A workflow copied from reticence needs its companion script copied with it (and its test under tests/)." >&2
           fail=1
         elif [ "$kind" = d ] && [ ! -x "$root/$path" ]; then
           echo "::error file=$rel,line=$n::$rel runs $path directly but it is not executable (chmod +x, or call it through bash)." >&2
