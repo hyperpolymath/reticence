@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MPL-2.0
+[package]
+name = "reticence"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "MPL-2.0"
+description = "The hyperpolymath estate secrets scanner"
+repository = "https://github.com/hyperpolymath/reticence"
+publish = false
+# The template's src/ also holds ABI and documentation trees; only the
+# Rust files below belong to this crate.
+include = ["Cargo.toml", "Cargo.lock", "src/**/*.rs", "src/rules/**"]
+
+[[bin]]
+name = "reticence"
+path = "src/main.rs"
+
+[dependencies]
+regex = { version = "1.11", default-features = false, features = ["std", "perf", "unicode-perl"] }
+toml = { version = "0.8", default-features = false, features = ["parse"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

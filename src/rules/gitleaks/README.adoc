@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Vendored gitleaks default rules
+
+`gitleaks.toml` is the default rule set of gitleaks v8.18.4, unmodified. It is
+`config/gitleaks.toml` at that tag of https://github.com/gitleaks/gitleaks.
+Its licence is MIT; the text is in `LICENSE` beside it.
+
+reticence compiles it in. A config with `[extend] useDefault = true`, such as
+the estate baseline, gets these rules.
+
+[cols="1,3",options="header"]
+|===
+| File | SHA-256
+| `gitleaks.toml` | `b94aad1d0f105e4d7cb230872461705a4b04a7743c656836144ae6853cb33e1b`
+| `LICENSE` | `e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6`
+|===
+
+Do not edit either file. To change a rule for the estate, edit the estate
+baseline in `metadatastician/standards`. To move to newer upstream rules,
+replace both files from one upstream tag and update this table.
+
+Upstream `gitleaks.toml` has trailing whitespace. The `.editorconfig` beside
+it exempts that one file from the estate whitespace rule, so it stays
+byte-identical.
