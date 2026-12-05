@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MPL-2.0
+# The files here are vendored from gitleaks v8.18.4 and kept byte-identical
+# (README.adoc records their SHA-256). Upstream gitleaks.toml has trailing
+# whitespace, so the estate whitespace rule cannot apply to it.
+
+[gitleaks.toml]
+trim_trailing_whitespace = false

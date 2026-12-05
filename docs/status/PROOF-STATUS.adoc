@@ -52,7 +52,9 @@ them.
 |===
 | ID | Claim (and the artefact that proves or tests it) | Token | PWG | Rocq leg | Lean leg | Receipt
 
-| — | No claims yet | — | — | — | — | —
+| RET-1 | `detect::location` gives the line of a match as gitleaks 8.18.4 does, a match that starts on a newline included (`src/detect.rs`) | `tested-only` | `ungraded` | n/a | n/a | `cargo test location_counts_lines_like_gitleaks`. Creusot with Pearlite contracts: open, not yet run. Verus: open, not yet run.
+| RET-2 | No output line carries secret bytes: a `Report` holds only commit, file, rule and line, and the rust and shell checks print only `file:line` or the file name (`src/sources.rs`, `src/main.rs`) | `argued` | `ungraded` | n/a | n/a | No receipt. Creusot with Pearlite contracts: open, not yet run. Verus: open, not yet run.
+| RET-3 | On the same rules, findings equal gitleaks 8.18.4 findings, except where gitleaks loses a commit's patch after a commit with no diff | `tested-only` | `ungraded` | n/a | n/a | Parity runs recorded in the reticence v0 pull request. Not a proof.
 |===
 
 == Trust boundary
