@@ -13,16 +13,16 @@ work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
 g0() { git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false "$@"; }
 
-S="$work/rsr-template-repo"; g0 init -q -b main "$S"
+S="$work/reticence"; g0 init -q -b main "$S"
 mkdir -p "$S/p"
-printf 'v1 rsr-template-repo\n' > "$S/p/a.idr"; printf 'v1\n' > "$S/p/b.idr"
+printf 'v1 reticence\n' > "$S/p/a.idr"; printf 'v1\n' > "$S/p/b.idr"
 g0 -C "$S" add -A; g0 -C "$S" commit -q -m v1
-printf 'v2 rsr-template-repo\n' > "$S/p/a.idr"; printf 'v2\n' > "$S/p/b.idr"
+printf 'v2 reticence\n' > "$S/p/a.idr"; printf 'v2\n' > "$S/p/b.idr"
 g0 -C "$S" add -A; g0 -C "$S" commit -q -m v2
-printf 'v3 rsr-template-repo\n' > "$S/p/a.idr"; printf 'v3\n' > "$S/p/b.idr"
+printf 'v3 reticence\n' > "$S/p/a.idr"; printf 'v3\n' > "$S/p/b.idr"
 g0 -C "$S" add -A; g0 -C "$S" commit -q -m v3
 # Deliberately shallow spine: the guard must deepen it.
-mkdir -p "$work/s2"; SS="$work/s2/rsr-template-repo"; g0 clone -q --depth 1 "file://$S" "$SS"
+mkdir -p "$work/s2"; SS="$work/s2/reticence"; g0 clone -q --depth 1 "file://$S" "$SS"
 
 MF='# header
 p|a.idr|quarantine| old note

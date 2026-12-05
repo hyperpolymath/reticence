@@ -1,198 +1,23 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= rsr-template-repo Roadmap
+= reticence Roadmap
 
-The journal of the template itself: milestones, blockers and next actions.
-A repo minted from the template does not inherit it: `just repo-init`
-replaces this file with `build/templates/ROADMAP.adoc.in`.
+== Current Status
 
-Phase and maturity are not recorded here. They live in the repo deed,
-`rsr-template-repo_chora.deed`, in the `(status …)` and `(maturity …)`
-clauses (`just state-phase` prints both).
-
-This file took over the journal half of the retired STATE record
-(rsr-template-repo#209), last
-updated there on 2026-09-19. STATE also recorded version 0.3.0; the release
-version is 0.1.0 (`Justfile`, `CITATION.cff`, tag `v0.1.0`, deed
-`(meta :version …)`).
+Initial development phase.
 
 == Milestones
 
-=== 2026-12-05 — proven swap: sweep 2 manifest merged, bench loop blocked
+=== v0.1.0 - Foundation
+* [ ] Core functionality
+* [ ] Basic documentation
+* [ ] CI/CD pipeline
 
-* Merged since the last entry: #490, #491, #497 (governance badge test split by responsibility), #520 (sweep 2: `[taxonomy]` census of 18 categories, 2 enforced, 8 N/A with reasons, 8 planned for 2026-12-31). Standards #1635, #1700, #1701 and #1702 are merged.
-* Blocked: #519 (longer `root_shape` bench loop, `seq 300`). The bench gate compares the new workload with the old baseline and rates it Unacceptable (above 2.5x tolerance), which a `bench-approved` label cannot approve. It needs a suite-side baseline reset; owner or hub decision. It stays a draft, with no bypass.
-* Not started: the F1 kit scaffolds PR (no spec exists for those files). #518 (re-pin the gate callers to suite 91e1e791) is open and the owner's.
-* Later: proof witnesses, full `--cubical`, Sonar S7688/S131/S7679 in `upgrade-mint.sh`, standards #1703 (nine ADR-012 findings), sweeps 3 and 4 (wait for the owner).
+=== v1.0.0 - Stable Release
+* [ ] Full feature set
+* [ ] Comprehensive tests
+* [ ] Production ready
 
-=== 2026-12-01 — mint fixes from consent-aware-inspector; Scaffoldia transition noted
+== Future Directions
 
-Direction (owner): the estate is moving to hyperpolymath *Scaffoldia* as the repo
-designer, with this template as one of the forms Scaffoldia emits. Nothing is
-renamed and Scaffoldia itself is not edited here. This repository stays what the
-deed says it is (`(ecosystem :not …)` still lists Scaffoldia as a thing this
-template is not): the template is the *form*; Scaffoldia is the *designer* that
-emits it. Until Scaffoldia's emitter exists, `just repo-init` is the emitter, so
-what it must guarantee is written down as invariants an emitted form has to keep.
-
-Mint-time invariants (any form that emits a repo, this recipe or Scaffoldia's
-emitter, must keep these):
-
-. *No stale generated file.* A document the deed marks `:removed-at-mint #t` is
-  removed by the mint itself, then `docs/architecture/REPOSITORY-MAP.adoc` and
-  the arrival pack are regenerated, so a fresh repo's first PR does not fail
-  estate-rules on a stale map. The mint no longer asks the user to `rm` anything
-  that changes a generated file afterwards
-  (`scripts/deed-removed-at-mint.sh`; `tests/workflows/deed_removed_at_mint_test.sh`,
-  `tests/e2e/use_template_mint_test.sh` (f)).
-. *No rewrite of gate files.* Gate files carry no repository-specific text
-  (`ci-gate.yml` says `profiles/ci-gate/<owner>/<repo>.json`), so the self-name
-  pass leaves them byte-identical and the tamper guard does not demand the
-  owner-only `gate-change-approved` label on a new repo's first PR
-  (`tests/workflows/gate_files_mint_neutral_test.sh`; e2e (g)).
-. *Tool floors are checked early, with a message.* `scripts/check-mint-tools.sh`
-  names a `just` below 1.42.0 (read from `build/just/provision.just`); Ubuntu's apt
-  `just` 1.21 cannot parse the Justfile at all, so run the script directly first
-  (`mint_tools_preflight_test.sh`).
-
-Open for the owner: the tamper guard's full file list lives in
-`proven-cicd-and-workflows`, not here. The local test covers the shapes this
-repository documents (`ci-gate*.yml`, `scripts/check-required-contexts.sh`); if
-the suite protects more paths, add them to the test.
-
-=== 2026-11-26 — proven swap, sweep 1 begun
-
-Direction (hub of hubs): swap this template's CI/CD for reusable workflows from
-`proven-cicd-and-workflows` and its tests for `proven-tests-and-benches`, so
-every repo minted from here starts with the proven gate. Order: sweep 1 (unit,
-smoke, build, P2P), then wait for the hub's go on sweep 2 (rest of CRG C),
-sweep 3 (B), sweep 4 (all 18 categories plus extras).
-
-Done: `proven-lock-gate@0.3.2` stamped at suite `50a443f` (PR #489, merged as
-`1759332`). Umbrella gate merged in #492 (`6c3c156`): one caller (`proven.yml`)
-plus `.proven.toml`. Unit and smoke run as repo-local shell commands, build and
-P2P are declared N/A with reasons (template has no seam of its own), nine
-languages are ignored with written reasons, and the `root_shape` bench runs on a
-`git archive` copy because the suite checks itself out into `.cicd-suite` in the
-repo root, which the root-shape check rejects (reported to F2). The caller is
-re-pinned to suite `9009d1d` (v0.1.2, tag pending owner cut) in #494 (`8adb398`);
-v0.1.1 `95db2ad` landed in #493. v0.1.2 fails closed on zero tests, so the unit
-and smoke commands in `.proven.toml` now print an "N tests passed" line. The
-`root_shape` bench is noisy (a 1.3 s loop tripped the 20% band at 43%); the
-owner chose to lengthen the loop in a separate PR, and no approval label is
-applied by the agent. Also merged: #486 (`e6e4108`), #475 (`ed1c0a9`), #476
-(`ace4535`), #487 (`33af87b`). Owner ruled 2026-11-27: sweep 2 is go for this
-repo and standards; #459 is recreated as a fresh PR off main (the old one stays
-open for the owner to close); #490 and #491 are in the brief. The sweep-1 kit
-scaffolds (`.proven/`, tests/{unit,smoke,p2p}) are a separate PR.
-
-Later list: proof witnesses, full `--cubical`, B-grade work, blocked or flaky
-items.
-
-=== 2026-11-21 — root_shape bench: forks cut, gate result unobserved
-
-PR #467 cut forks in `scripts/check-root-shape.sh` with no behaviour change.
-The allowlist, the `[gates]` table and the deed profile are now read in
-bash. Clones fell from 82 to 12 and execve from 32 to 9 (strace -f -c).
-After #465 landed, the merged head measured 12 clones and 9 execve against
-main's 39 and 25. Median wall time was 41.4 ms against 44.5 ms. Output was
-byte-identical to main and the four test suites passed before and after.
-
-#465 re-cut the `root_shape` entry in `benches/baseline.json` from local
-runs. The planned second PR (re-cut from 12 runner runs with
-`scripts/compute-bench-baseline.sh`) was not opened.
-
-The Six-Sigma leave-one-out gate result has not been seen. Every CI run on
-#467 hit the repo-wide GitHub API rate limit (403). The gate on main after
-the merge still needs a look. The Hypatia and Squabble failures on #467 were
-not diagnosed.
-
-=== 2026-11-16 — contribution-guide and Hypatia consistency repairs
-
-The contribution canary counts all four supported root/.github guide paths
-once and rejects duplicates, including mixed-location and same-format pairs.
-Regression controls cover the four single guides, no guide and all six pairs.
-
-The RSR oracle now uses the same Hypatia revision as the SARIF scanner and
-verdict reporters: `6693f9aed8e4383f78a3d01b600b32663bf7a45c`. The existing
-OTP 27 oracle runtime and PinSites compiler guard remain in place. The
-workflow-edge gate also inspects Hypatia checkout refs, with controls for
-wrong, missing, duplicate and unresolved refs, environment bindings, quoted
-keys, repository casing and indentless steps. Shell examples are ignored.
-
-The suppression-policy description is reconciled with the pinned source.
-The stale RE008 Dependabot exemption is removed after checking the workflow's
-author-id gate, metadata handling and absence of checkout/artifact consumers.
-No exemption is added or broadened. These are execution/consistency repairs;
-a successful oracle invocation does not establish an RSR compliance tier.
-
-This upstream repair accompanies Secret Types PR #50. Existing template
-coverage/debt placeholders remain placeholders for newly minted repositories.
-
-Further review found limitations in the checkout census's hand-written YAML
-reader. The follow-up uses verified yq 4.53.3 with a raw mapping-key uniqueness
-check before conversion, then structured job/step/input resolution. Estate
-Rules already supplies the pinned tool; Squabble and the Proven workflow now
-supply the same prerequisite. GitHub workflow-schema validity remains a
-separate check. Current-source parser controls and hosted CI are required
-before this source repair is considered complete.
-
-PR #418 merged as `0044ad92f9e6ef258b89f3e9b5ee7b748a4db2d2`, with the same
-tree as its reviewed head; the parser correction follows in a separate PR.
-The existing contribution-canary regression is now wired into Estate Rules.
-Shared Sonar maintainability corrections preserve the parser contract and
-fixture semantics. Fresh hosted validation must cover the revised source;
-the earlier 118-control local passes apply to the pre-Sonar snapshot only.
-
-=== Existing milestones
-
-[cols="5,1",options="header"]
-|===
-| Milestone | Done
-
-| Phase 0: Core scaffolding (justfile, CI/CD, machine-readable) | 100%
-| Phase 1: ABI/FFI standard (Idris2/Zig templates) | 100%
-| Phase 1b: AI Gatekeeper Protocol (AI manifest, now the repo deed) | 100%
-| Phase 1c: TOPOLOGY.md standard and guide | 100%
-| Phase 1d: Maintenance gate (axes, checklist, approach) | 100%
-| Phase 1e: Trustfile / contractiles | 100%
-| Phase 2: Container ecosystem templates (stapeln) | 100%
-| Phase 2b: www/ site-operations bundle + .well-known migration (#53) | 100%
-| Phase 2c: Forge & Sustain mechanics — provenance at mint, self-name passes, drift gate, update mechanism (ADR-0003, ratified 2026-09-19) | 100%
-| Phase 2d: julia-library archetype overlay + e2e mint test (recon P1.2) | 100%
-| Phase 3: Multi-forge sync hardening | 0%
-| Phase 4: Guix reproducible shells | 50%
-| Phase 4b: RSR oracle dogfood gate in CI (recon P0.2; hypatia M-3 SSOT-path fix is the precondition) | 0%
-|===
-
-== Blockers
-
-. Hypatia M-3: `mix hypatia.rsr_score --standards` resolves the SSOT at the
-  pre-reorg path (`rhodium-standard-repositories/spec/`). A one-line fix is
-  prepared (recon P0.2/01), pending its PR. The dogfood job works around it
-  with an explicit `--ssot` until then.
-. Estate-wide `actions.lock` sweep (D38/D39 ruling 2026-09-19): the grace
-  window closed on 2026-10-01. The sweep's estate-wide status is not recorded
-  here. This repo's own lockfile verifies (`gh actions-lock --no-fix`, rc=0,
-  2026-10-02).
-
-== Next actions
-
-* Observe the Six-Sigma bench gate on main after #467 and #465. If it is red, the baseline for `root_shape` needs a re-cut from runner runs
-* Wire the RSR oracle dogfood job in dogfood-gate.yml (recon P0.2) once the hypatia M-3 fix lands
-* Record where the estate-wide actions.lock sweep stands now that the 2026-10-01 window has closed (gatekeeper repos first)
-* Rebase rsr-julia-library-template-repo onto this spine (recon P1.3 procedure; ADR-0003 now accepted)
-* Validate container templates across wolfi-base and static Chainguard images
-* Harden multi-forge sync for GitLab/Bitbucket mirroring edge cases
-* Expand Guix development shell templates
-
-== Maintenance runs
-
-No maintenance run has been recorded. Reports go to
-`docs/reports/maintenance/latest.json`.
-
-== Ecosystem
-
-Part of the RSR Framework and the stapeln ecosystem. The repos it depends on
-(stapeln, selur-compose, cerro-torre, svalinn, vordr, k9-svc) are the
-`(related …)` entries of the deed's `(ecosystem …)` clause.
+_To be determined based on community feedback._

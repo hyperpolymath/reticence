@@ -164,7 +164,7 @@ pick() { # [REQUIRED-REGEX] -> first suitable script: text, >= 30 lines, unrende
         [ "$(wc -l < "$B/$f")" -ge 30 ] || continue
         grep -q -E "$need" "$B/$f" || continue
         grep -qF "$(basename "$f")" "$T/build/just" "$T/Justfile" -r 2>/dev/null && continue
-        grep -q -E 'rsr-template-repo|\{\{|upg-owner' "$B/$f" && continue
+        grep -q -E 'reticence|\{\{|upg-owner' "$B/$f" && continue
         g -C "$T" diff --quiet "$OLD" "$TIP" -- "$f" || continue
         g -C "$T" cat-file -e "$TIP:$f" 2>/dev/null || continue
         [ "$(g -C "$T" rev-parse "$TIP:$f")" = "$(g -C "$B" hash-object "$B/$f")" ] || continue

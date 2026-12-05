@@ -5,7 +5,7 @@
 # provision-agda-stdlib.sh [DIR]
 #
 # The one shared, pinned way an estate repo gets the Agda standard library.
-# Repos copy this file byte-identically from rsr-template-repo; do not fork it.
+# Repos copy this file byte-identically from reticence; do not fork it.
 #
 # Why it exists: each Agda repo wrote its own stdlib setup, and Ubuntu's apt
 # agda-stdlib package now ships standard-library.agda-lib with `include: src`.

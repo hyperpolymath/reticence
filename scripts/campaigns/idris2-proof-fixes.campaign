@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 #
 # idris2-proof-fixes.campaign: carry the Idris2 proof fixes of
-# rsr-template-repo PR 429 to the minted repositories that already hold the
+# reticence PR 429 to the minted repositories that already hold the
 # modules: Coaptation.idr (resolveComplete covering under Idris 2 0.8.0) and
 # the four ABI modules (Layout, Platform, Pointers, Compliance) that did not
 # compile, with their MANIFEST lines promoted from quarantine to gated.
@@ -23,7 +23,7 @@
 # Do not use for hyperpolymath/developer-ecosystem (nested copies): by hand.
 [meta]
 name         = chore/idris2-proof-fixes
-description  = Idris2 proof fixes from rsr-template-repo PR 429 (Coaptation covering, ABI modules gated)
+description  = Idris2 proof fixes from reticence PR 429 (Coaptation covering, ABI modules gated)
 update-guard = known-versions
 absent       = skip
 [paths]

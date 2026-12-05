@@ -12,7 +12,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CHECKER="$ROOT/scripts/check-openssf-compliance.sh"
 F=$(mktemp -d); trap 'rm -rf "$F"' EXIT
 # The checker must not see the CI job's own repo name (template exemption).
-export GITHUB_REPOSITORY="hyperpolymath/rsr-template-repo"
+export GITHUB_REPOSITORY="hyperpolymath/reticence"
 
 # Tokens are assembled at run time so this file itself carries no literal
 # brace token for check-mint-tokens.sh to flag.
